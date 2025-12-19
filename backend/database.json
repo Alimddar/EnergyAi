@@ -1,0 +1,912 @@
+{
+  "dashboard": {
+    "stats": {
+      "currentLoad": {
+        "value": 2450,
+        "unit": "kW",
+        "capacity": 5000,
+        "percent": 49
+      },
+      "todaysCost": {
+        "value": 1247,
+        "currency": "$",
+        "changePercent": 12,
+        "percent": 65
+      },
+      "activeAlerts": {
+        "value": 3,
+        "critical": 2,
+        "warning": 1,
+        "percent": 30
+      },
+      "efficiency": {
+        "value": 87,
+        "target": 90,
+        "percent": 87
+      }
+    },
+    "aiInsight": {
+      "message": "The 12% cost increase today and below-target efficiency (87%) strongly correlate with the 2 critical active alerts. Prioritize resolving these critical alerts immediately to curb escalating costs and restore operational efficiency.",
+      "timestamp": "2025-12-20T01:03:10.515257",
+      "generated": true
+    },
+    "consumptionData": [
+      {
+        "hour": "00:00",
+        "live": 1800,
+        "yesterday": 1750,
+        "baseline": 1700
+      },
+      {
+        "hour": "02:00",
+        "live": 1650,
+        "yesterday": 1600,
+        "baseline": 1650
+      },
+      {
+        "hour": "04:00",
+        "live": 1550,
+        "yesterday": 1500,
+        "baseline": 1600
+      },
+      {
+        "hour": "06:00",
+        "live": 1900,
+        "yesterday": 1850,
+        "baseline": 1800
+      },
+      {
+        "hour": "08:00",
+        "live": 2400,
+        "yesterday": 2300,
+        "baseline": 2200
+      },
+      {
+        "hour": "10:00",
+        "live": 2650,
+        "yesterday": 2500,
+        "baseline": 2400
+      },
+      {
+        "hour": "12:00",
+        "live": 2800,
+        "yesterday": 2700,
+        "baseline": 2500
+      },
+      {
+        "hour": "14:00",
+        "live": 2750,
+        "yesterday": 2650,
+        "baseline": 2450
+      },
+      {
+        "hour": "16:00",
+        "live": 2600,
+        "yesterday": 2550,
+        "baseline": 2400
+      },
+      {
+        "hour": "18:00",
+        "live": 2450,
+        "yesterday": 2400,
+        "baseline": 2300
+      },
+      {
+        "hour": "20:00",
+        "live": 2200,
+        "yesterday": 2150,
+        "baseline": 2100
+      },
+      {
+        "hour": "22:00",
+        "live": 1950,
+        "yesterday": 1900,
+        "baseline": 1850
+      }
+    ]
+  },
+  "alerts": {
+    "summary": {
+      "critical": 2,
+      "warning": 5,
+      "info": 12,
+      "resolved": 47
+    },
+    "active": [
+      {
+        "id": "ALT001",
+        "severity": "critical",
+        "title": "Motor 3 Consumption Spike",
+        "location": "Zone D - Assembly Line 2",
+        "description": "Power consumption at 340% of baseline. Possible motor failure or stuck process.",
+        "timestamp": "2024-12-20T10:28:00Z",
+        "value": 340,
+        "threshold": 200
+      },
+      {
+        "id": "ALT002",
+        "severity": "critical",
+        "title": "Zone D Threshold Exceeded",
+        "location": "Zone D - Overall",
+        "description": "Total zone consumption exceeds configured 1,400 kW limit.",
+        "timestamp": "2024-12-20T10:16:00Z",
+        "value": 1450,
+        "threshold": 1400
+      },
+      {
+        "id": "ALT003",
+        "severity": "warning",
+        "title": "HVAC Efficiency Drop",
+        "location": "Zone C - Office Building",
+        "description": "HVAC system efficiency dropped to 72%. Filter replacement may be needed.",
+        "timestamp": "2024-12-20T09:30:00Z",
+        "value": 72,
+        "threshold": 75
+      },
+      {
+        "id": "ALT004",
+        "severity": "warning",
+        "title": "After-Hours Activity",
+        "location": "Zone B - Warehouse",
+        "description": "Unexpected power consumption detected outside business hours.",
+        "timestamp": "2024-12-20T08:30:00Z",
+        "value": 450,
+        "threshold": 100
+      },
+      {
+        "id": "ALT005",
+        "severity": "info",
+        "title": "Scheduled Maintenance Reminder",
+        "location": "Zone A - Generator B",
+        "description": "Scheduled maintenance due in 3 days.",
+        "timestamp": "2024-12-20T08:00:00Z"
+      },
+      {
+        "id": "ALT006",
+        "severity": "resolved",
+        "title": "Compressor Unit A Returned to Normal",
+        "location": "Zone B - Warehouse",
+        "description": "Consumption levels have normalized after maintenance.",
+        "timestamp": "2024-12-20T07:00:00Z",
+        "resolvedAt": "2024-12-20T07:00:00Z"
+      }
+    ],
+    "rules": [
+      {
+        "id": "RULE001",
+        "label": "Consumption Spike",
+        "condition": "> 200% baseline",
+        "active": true
+      },
+      {
+        "id": "RULE002",
+        "label": "Zone Threshold",
+        "condition": "> configured limit",
+        "active": true
+      },
+      {
+        "id": "RULE003",
+        "label": "Equipment Anomaly",
+        "condition": "AI detected",
+        "active": true
+      },
+      {
+        "id": "RULE004",
+        "label": "After-Hours Usage",
+        "condition": "outside schedule",
+        "active": true
+      },
+      {
+        "id": "RULE005",
+        "label": "Efficiency Drop",
+        "condition": "< 75% efficiency",
+        "active": true
+      },
+      {
+        "id": "RULE006",
+        "label": "Predicted Failure",
+        "condition": "AI confidence > 80%",
+        "active": false
+      }
+    ],
+    "notificationChannels": [
+      {
+        "id": "NC001",
+        "type": "email",
+        "icon": "\ud83d\udce7",
+        "label": "Email",
+        "status": "Connected",
+        "detail": "team@company.com"
+      },
+      {
+        "id": "NC002",
+        "type": "slack",
+        "icon": "\ud83d\udcac",
+        "label": "Slack",
+        "status": "Connected",
+        "detail": "#alerts channel"
+      },
+      {
+        "id": "NC003",
+        "type": "sms",
+        "icon": "\ud83d\udcf1",
+        "label": "SMS",
+        "status": "2 numbers",
+        "detail": "+1 (555) ***-1234"
+      },
+      {
+        "id": "NC004",
+        "type": "push",
+        "icon": "\ud83d\udd14",
+        "label": "Push",
+        "status": "Enabled",
+        "detail": "Mobile app"
+      }
+    ]
+  },
+  "zones": {
+    "list": [
+      {
+        "id": "ZONE_A",
+        "name": "Zone A",
+        "label": "Production",
+        "floor": 1,
+        "section": 1,
+        "status": "normal",
+        "currentLoad": 1200,
+        "threshold": 1500,
+        "todayUsage": 7200,
+        "costToday": 1440,
+        "equipment": [
+          "EQ001",
+          "EQ007"
+        ]
+      },
+      {
+        "id": "ZONE_B",
+        "name": "Zone B",
+        "label": "Warehouse",
+        "floor": 1,
+        "section": 2,
+        "status": "warning",
+        "currentLoad": 890,
+        "threshold": 1000,
+        "todayUsage": 5340,
+        "costToday": 1068,
+        "equipment": [
+          "EQ004"
+        ]
+      },
+      {
+        "id": "ZONE_C",
+        "name": "Zone C",
+        "label": "Office",
+        "floor": 1,
+        "section": 3,
+        "status": "normal",
+        "currentLoad": 340,
+        "threshold": 500,
+        "todayUsage": 2040,
+        "costToday": 408,
+        "equipment": [
+          "EQ003"
+        ]
+      },
+      {
+        "id": "ZONE_D",
+        "name": "Zone D",
+        "label": "Assembly",
+        "floor": 1,
+        "section": 4,
+        "status": "critical",
+        "currentLoad": 1450,
+        "threshold": 1400,
+        "todayUsage": 8240,
+        "costToday": 1648,
+        "equipment": [
+          "EQ002",
+          "EQ005",
+          "EQ006"
+        ]
+      }
+    ],
+    "floorPlan": {
+      "floors": [
+        {
+          "id": 1,
+          "name": "Floor 1",
+          "blocks": [
+            {
+              "id": "B1",
+              "zone": "ZONE_A",
+              "label": "Production",
+              "gridArea": "1 / 1 / 2 / 3"
+            },
+            {
+              "id": "B2",
+              "zone": null,
+              "label": "Hallway",
+              "gridArea": "1 / 3 / 2 / 4"
+            },
+            {
+              "id": "B3",
+              "zone": "ZONE_C",
+              "label": "Office",
+              "gridArea": "1 / 4 / 2 / 5"
+            },
+            {
+              "id": "B4",
+              "zone": "ZONE_B",
+              "label": "Warehouse",
+              "gridArea": "2 / 1 / 3 / 3"
+            },
+            {
+              "id": "B5",
+              "zone": null,
+              "label": "Storage",
+              "gridArea": "2 / 3 / 3 / 4"
+            },
+            {
+              "id": "B6",
+              "zone": "ZONE_D",
+              "label": "Assembly",
+              "gridArea": "3 / 1 / 4 / 4"
+            },
+            {
+              "id": "B7",
+              "zone": null,
+              "label": "Loading",
+              "gridArea": "3 / 4 / 4 / 5"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "equipment": {
+    "summary": {
+      "total": 47,
+      "online": 43,
+      "warning": 3,
+      "critical": 1,
+      "maintenanceDue": 5
+    },
+    "list": [
+      {
+        "id": "EQ001",
+        "name": "Main Generator",
+        "zone": "ZONE_A",
+        "zoneName": "Zone A",
+        "type": "generator",
+        "power": 850,
+        "health": 94,
+        "status": "normal",
+        "model": "CAT C15",
+        "serial": "GEN-2019-001",
+        "installDate": "2019-03-15",
+        "lastService": "2024-11-01",
+        "nextService": "2025-02-01"
+      },
+      {
+        "id": "EQ002",
+        "name": "Assembly Line 1",
+        "zone": "ZONE_D",
+        "zoneName": "Zone D",
+        "type": "assembly",
+        "power": 420,
+        "health": 89,
+        "status": "normal",
+        "model": "ABB IRB 6700",
+        "serial": "ASM-2020-001",
+        "installDate": "2020-06-10",
+        "lastService": "2024-10-15",
+        "nextService": "2025-01-15"
+      },
+      {
+        "id": "EQ003",
+        "name": "HVAC Unit C",
+        "zone": "ZONE_C",
+        "zoneName": "Zone C",
+        "type": "hvac",
+        "power": 120,
+        "health": 68,
+        "status": "warning",
+        "model": "Carrier 50XC",
+        "serial": "HVAC-2018-003",
+        "installDate": "2018-09-22",
+        "lastService": "2024-08-20",
+        "nextService": "2024-12-20"
+      },
+      {
+        "id": "EQ004",
+        "name": "Compressor A",
+        "zone": "ZONE_B",
+        "zoneName": "Zone B",
+        "type": "compressor",
+        "power": 95,
+        "health": 72,
+        "status": "warning",
+        "model": "Atlas Copco GA30",
+        "serial": "CMP-2017-001",
+        "installDate": "2017-04-05",
+        "lastService": "2024-09-10",
+        "nextService": "2025-01-10"
+      },
+      {
+        "id": "EQ005",
+        "name": "Assembly Line 2",
+        "zone": "ZONE_D",
+        "zoneName": "Zone D",
+        "type": "assembly",
+        "power": 580,
+        "health": 45,
+        "status": "warning",
+        "model": "ABB IRB 6700",
+        "serial": "ASM-2020-002",
+        "installDate": "2020-06-10",
+        "lastService": "2024-07-20",
+        "nextService": "2024-12-20"
+      },
+      {
+        "id": "EQ006",
+        "name": "Motor 3",
+        "zone": "ZONE_D",
+        "zoneName": "Zone D",
+        "type": "motor",
+        "power": 340,
+        "health": 23,
+        "status": "critical",
+        "model": "Siemens 1LE1",
+        "serial": "MTR-2016-003",
+        "installDate": "2016-11-30",
+        "lastService": "2024-06-15",
+        "nextService": "2024-12-15"
+      },
+      {
+        "id": "EQ007",
+        "name": "Conveyor System",
+        "zone": "ZONE_D",
+        "zoneName": "Zone D",
+        "type": "conveyor",
+        "power": 110,
+        "health": 92,
+        "status": "normal",
+        "model": "Dorner 2200",
+        "serial": "CNV-2021-001",
+        "installDate": "2021-02-28",
+        "lastService": "2024-10-05",
+        "nextService": "2025-02-05"
+      }
+    ]
+  },
+  "analytics": {
+    "currentPeriod": {
+      "totalConsumption": 42500,
+      "totalCost": 8456,
+      "peakDemand": 3200,
+      "avgEfficiency": 86
+    },
+    "previousPeriod": {
+      "totalConsumption": 46350,
+      "totalCost": 9238,
+      "peakDemand": 3134,
+      "avgEfficiency": 82
+    },
+    "byZone": [
+      {
+        "zone": "Zone D - Assembly",
+        "percentage": 38,
+        "amount": 16150,
+        "color": "#ff4757"
+      },
+      {
+        "zone": "Zone A - Production",
+        "percentage": 28,
+        "amount": 11900,
+        "color": "#00ff88"
+      },
+      {
+        "zone": "Zone B - Warehouse",
+        "percentage": 21,
+        "amount": 8925,
+        "color": "#ffc800"
+      },
+      {
+        "zone": "Zone C - Office",
+        "percentage": 13,
+        "amount": 5525,
+        "color": "#00d4ff"
+      }
+    ],
+    "byTime": [
+      {
+        "period": "Peak Hours (9AM-5PM)",
+        "percentage": 52,
+        "amount": 22100,
+        "color": "#ff9f43"
+      },
+      {
+        "period": "Evening (5PM-10PM)",
+        "percentage": 24,
+        "amount": 10200,
+        "color": "#a55eea"
+      },
+      {
+        "period": "Night (10PM-6AM)",
+        "percentage": 18,
+        "amount": 7650,
+        "color": "#54a0ff"
+      },
+      {
+        "period": "Morning (6AM-9AM)",
+        "percentage": 6,
+        "amount": 2550,
+        "color": "#00ff88"
+      }
+    ],
+    "comparisonData": [
+      {
+        "date": "Dec 1",
+        "current": 5800,
+        "previous": 6200
+      },
+      {
+        "date": "Dec 5",
+        "current": 6100,
+        "previous": 6500
+      },
+      {
+        "date": "Dec 10",
+        "current": 5900,
+        "previous": 6800
+      },
+      {
+        "date": "Dec 15",
+        "current": 6300,
+        "previous": 6400
+      },
+      {
+        "date": "Dec 20",
+        "current": 5400,
+        "previous": 6100
+      }
+    ]
+  },
+  "predictions": {
+    "forecasts": [
+      {
+        "id": "PRED001",
+        "type": "usage",
+        "icon": "\ud83d\udcc8",
+        "title": "Usage Forecast",
+        "prediction": "You'll use approximately 48,200 kWh this month",
+        "confidence": 92,
+        "color": "#00ff88"
+      },
+      {
+        "id": "PRED002",
+        "type": "budget",
+        "icon": "\ud83d\udcb0",
+        "title": "Budget Alert",
+        "prediction": "At current rate, you'll exceed budget by $2,400 on Dec 28",
+        "confidence": 87,
+        "color": "#ffc800",
+        "warning": true
+      },
+      {
+        "id": "PRED003",
+        "type": "equipment",
+        "icon": "\u26a0\ufe0f",
+        "title": "Equipment Warning",
+        "prediction": "Motor 3 shows patterns similar to units that failed within 2 weeks",
+        "confidence": 78,
+        "color": "#ff4757",
+        "critical": true
+      }
+    ],
+    "equipmentRisk": [
+      {
+        "equipment": "Motor 3",
+        "risk": 78,
+        "timeframe": "< 2 weeks"
+      },
+      {
+        "equipment": "HVAC Unit C",
+        "risk": 45,
+        "timeframe": "< 1 month"
+      },
+      {
+        "equipment": "Compressor A",
+        "risk": 32,
+        "timeframe": "< 2 months"
+      },
+      {
+        "equipment": "Assembly Line 2",
+        "risk": 28,
+        "timeframe": "< 2 months"
+      }
+    ],
+    "costProjections": [
+      {
+        "period": "This Week",
+        "amount": 2840,
+        "trend": "+5%",
+        "positive": false
+      },
+      {
+        "period": "This Month",
+        "amount": 9640,
+        "trend": "-3%",
+        "positive": true
+      },
+      {
+        "period": "This Quarter",
+        "amount": 28500,
+        "trend": "-8%",
+        "positive": true
+      },
+      {
+        "period": "Yearly Est.",
+        "amount": 112000,
+        "trend": "-12%",
+        "positive": true
+      }
+    ],
+    "forecastData": [
+      {
+        "date": "Dec 20",
+        "predicted": 1600,
+        "actual": 1580,
+        "lower": 1500,
+        "upper": 1700
+      },
+      {
+        "date": "Dec 21",
+        "predicted": 1650,
+        "actual": null,
+        "lower": 1550,
+        "upper": 1750
+      },
+      {
+        "date": "Dec 22",
+        "predicted": 1550,
+        "actual": null,
+        "lower": 1450,
+        "upper": 1650
+      },
+      {
+        "date": "Dec 23",
+        "predicted": 1700,
+        "actual": null,
+        "lower": 1600,
+        "upper": 1800
+      },
+      {
+        "date": "Dec 24",
+        "predicted": 1400,
+        "actual": null,
+        "lower": 1300,
+        "upper": 1500
+      },
+      {
+        "date": "Dec 25",
+        "predicted": 1200,
+        "actual": null,
+        "lower": 1100,
+        "upper": 1300
+      },
+      {
+        "date": "Dec 26",
+        "predicted": 1450,
+        "actual": null,
+        "lower": 1350,
+        "upper": 1550
+      }
+    ]
+  },
+  "reports": {
+    "recent": [
+      {
+        "id": "RPT007",
+        "name": "Equipment Health - Dec 20",
+        "type": "Equipment",
+        "date": "2025-12-20",
+        "format": "PDF",
+        "aiGenerated": true,
+        "summary": {
+          "executiveSummary": "Report generated successfully. Review the detailed metrics below.",
+          "keyFindings": [
+            "Total energy consumption: 42500 kWh",
+            "Operating at 86% efficiency",
+            "2 critical alerts require attention"
+          ],
+          "recommendations": [
+            "Review and address critical alerts immediately",
+            "Investigate peak demand periods for optimization",
+            "Schedule preventive maintenance for at-risk equipment"
+          ],
+          "outlook": "Continue monitoring key metrics and implementing efficiency improvements."
+        }
+      },
+      {
+        "id": "RPT006",
+        "name": "Detailed Analysis - Dec 20",
+        "type": "Detailed",
+        "date": "2025-12-20",
+        "format": "PDF",
+        "aiGenerated": true,
+        "summary": {
+          "executiveSummary": "The energy system reports substantial consumption and cost, operating at 86% efficiency. However, a significant peak demand of 3200 kW and multiple critical and warning alerts indicate immediate areas for operational review and cost optimization.",
+          "keyFindings": [
+            "A significant peak demand of 3200 kW suggests potential for demand charge reduction strategies to lower overall costs.",
+            "The system maintains a solid 86% efficiency, but there is still room for further optimization to reduce waste.",
+            "Seven active alerts, including two critical, highlight immediate operational risks and require urgent investigation and resolution."
+          ],
+          "recommendations": [
+            "Immediately address the 2 critical and 5 warning alerts to mitigate operational risks and prevent potential system failures.",
+            "Implement demand-side management programs to reduce the impact of the 3200 kW peak demand on energy expenditures.",
+            "Conduct a detailed efficiency audit to identify specific opportunities for improving the current 86% operational efficiency."
+          ],
+          "outlook": "Addressing the active alerts and optimizing peak demand will be crucial for enhancing system reliability and achieving significant cost savings. Continued focus on efficiency improvements will lead to a more resilient and cost-effective energy profile."
+        }
+      },
+      {
+        "id": "RPT005",
+        "name": "Executive Summary - Dec 20",
+        "type": "Executive",
+        "date": "2025-12-20",
+        "format": "PDF",
+        "aiGenerated": true,
+        "summary": {
+          "executiveSummary": "The recent energy performance review indicates a total consumption of 42,500 kWh at a cost of $8,456, demonstrating a solid 86% efficiency. However, a significant peak demand of 3,200 kW, coupled with two critical and five warning alerts, signals areas requiring immediate attention to optimize operations and mitigate risks.",
+          "keyFindings": [
+            "High Peak Demand: A substantial peak demand of 3,200 kW indicates potential opportunities for load shifting or demand response programs to reduce costs.",
+            "Operational Alerts: The presence of 2 critical and 5 warning alerts indicates underlying issues that could impact system reliability and operational efficiency if not addressed promptly.",
+            "Solid Efficiency with Improvement Potential: While overall efficiency stands at a respectable 86%, further analysis of critical alerts and peak demand patterns could identify avenues for marginal gains."
+          ],
+          "recommendations": [
+            "Implement Demand Response Strategy: Develop and implement strategies to reduce peak demand, potentially through load shedding during high-cost periods or exploring grid-side demand response programs.",
+            "Prioritize Alert Resolution: Immediately investigate and resolve the 2 critical alerts, followed by the 5 warning alerts, to prevent potential system failures or further efficiency degradation.",
+            "Conduct Detailed Peak Demand Analysis: Perform an in-depth analysis of the 3,200 kW peak demand event to identify root causes and implement targeted solutions for reduction."
+          ],
+          "outlook": "Proactive resolution of identified alerts and strategic management of peak demand are essential for enhancing operational stability and realizing further cost savings. Continuous monitoring and optimization efforts will be crucial for sustained energy performance improvement."
+        }
+      },
+      {
+        "id": "RPT001",
+        "name": "Weekly Summary - Dec 16",
+        "type": "Executive",
+        "date": "2024-12-16",
+        "format": "PDF"
+      },
+      {
+        "id": "RPT002",
+        "name": "November Analysis",
+        "type": "Detailed",
+        "date": "2024-12-01",
+        "format": "PDF"
+      },
+      {
+        "id": "RPT003",
+        "name": "Q3 Equipment Review",
+        "type": "Equipment",
+        "date": "2024-10-05",
+        "format": "Excel"
+      },
+      {
+        "id": "RPT004",
+        "name": "Anomaly Deep Dive",
+        "type": "Anomaly",
+        "date": "2024-09-28",
+        "format": "PDF"
+      }
+    ],
+    "scheduled": [
+      {
+        "id": "SCH001",
+        "name": "Daily Summary",
+        "frequency": "Every day at 8 AM",
+        "recipients": 3,
+        "active": true
+      },
+      {
+        "id": "SCH002",
+        "name": "Weekly Analysis",
+        "frequency": "Every Monday at 9 AM",
+        "recipients": 5,
+        "active": true
+      },
+      {
+        "id": "SCH003",
+        "name": "Monthly Executive",
+        "frequency": "1st of month",
+        "recipients": 8,
+        "active": true
+      }
+    ],
+    "types": [
+      "Executive Summary",
+      "Detailed Analysis",
+      "Anomaly Report",
+      "Equipment Health",
+      "Cost Breakdown"
+    ]
+  },
+  "settings": {
+    "general": {
+      "companyName": "Acme Manufacturing",
+      "timezone": "UTC-5 (Eastern)",
+      "currency": "USD ($)",
+      "energyUnit": "kWh",
+      "businessHours": "6 AM - 10 PM"
+    },
+    "thresholds": {
+      "spikeDetection": "> 200% baseline",
+      "zoneALimit": 1500,
+      "zoneBLimit": 1000,
+      "zoneCLimit": 500,
+      "zoneDLimit": 1400
+    },
+    "integrations": [
+      {
+        "id": "INT001",
+        "name": "Slack",
+        "status": "connected"
+      },
+      {
+        "id": "INT002",
+        "name": "Microsoft Teams",
+        "status": "available"
+      },
+      {
+        "id": "INT003",
+        "name": "Email (SMTP)",
+        "status": "connected"
+      },
+      {
+        "id": "INT004",
+        "name": "Webhook API",
+        "status": "connected"
+      },
+      {
+        "id": "INT005",
+        "name": "Power BI",
+        "status": "available"
+      }
+    ],
+    "users": [
+      {
+        "id": "USR001",
+        "name": "John Smith",
+        "email": "john@company.com",
+        "role": "Admin",
+        "lastActive": "2024-12-20T10:30:00Z",
+        "status": "online"
+      },
+      {
+        "id": "USR002",
+        "name": "Sarah Johnson",
+        "email": "sarah@company.com",
+        "role": "Manager",
+        "lastActive": "2024-12-20T08:30:00Z",
+        "status": "offline"
+      },
+      {
+        "id": "USR003",
+        "name": "Mike Chen",
+        "email": "mike@company.com",
+        "role": "Analyst",
+        "lastActive": "2024-12-19T10:30:00Z",
+        "status": "offline"
+      },
+      {
+        "id": "USR004",
+        "name": "Emily Davis",
+        "email": "emily@company.com",
+        "role": "Viewer",
+        "lastActive": "2024-12-17T10:30:00Z",
+        "status": "offline"
+      }
+    ]
+  }
+}
